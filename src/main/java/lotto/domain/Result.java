@@ -33,4 +33,21 @@ public class Result {
     public int countOf(Rank rank) {
         return counts.get(rank);
     }
+
+    public long totalPrize() {
+        long sum = 0;
+        for (Rank r : Rank.values()) {
+            sum += (long) r.prize * counts.get(r);
+        }
+        return sum;
+    }
+
+    public BigDecimal yield(int purchaseAmount) {
+        if (purchaseAmount <= 0) {
+            return BigDecimal.ZERO;
+        }
+        BigDecimal total = BigDecimal.valueOf(totalPrize());
+        BigDecimal amount = BigDecimal.valueOf(purchaseAmount);
+        return total.divide(amount, 3, RoundingMode.HALF_UP);
+    }
 }

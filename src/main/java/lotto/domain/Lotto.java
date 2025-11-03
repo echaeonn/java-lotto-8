@@ -1,6 +1,8 @@
 package lotto.domain;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -16,5 +18,21 @@ public class Lotto {
         }
     }
 
-    // TODO: 추가 기능 구현
+    public List<Integer> numbers() {
+        return Collections.unmodifiableList(numbers);
+    }
+
+    public int countMatches(Set<Integer> winning) {
+        int cnt = 0;
+        for (int n : numbers) {
+            if (winning.contains(n)) {
+                cnt++;
+            }
+        }
+        return cnt;
+    }
+
+    public boolean contains(int n) {
+        return numbers.contains(n);
+    }
 }

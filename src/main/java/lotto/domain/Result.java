@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +23,7 @@ public class Result {
             Rank rank = Rank.of(matches, bonusMatch);
             r.add(rank);
         }
+        return r;
     }
 
     private void add(Rank rank) {

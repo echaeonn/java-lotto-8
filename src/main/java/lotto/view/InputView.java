@@ -30,7 +30,7 @@ public class InputView {
         return WinningNumbers.of(new HashSet<>(numbers));
     }
 
-    public static int readBonusNumber(WinningNumbers winning) {
+    public static int readBonusNumber() {
         System.out.println("\n보너스 번호를 입력해 주세요.");
         String line = Console.readLine();
         if (!line.matches("[1-9][0-9]?$")) {

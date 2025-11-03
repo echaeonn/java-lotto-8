@@ -6,7 +6,7 @@ public enum Rank {
     THIRD(5, false, 1_500_000),
     FOURTH(4, false, 50_000),
     FIFTH(3, false, 5_000),
-    NONE(0, false, 0)
+    NONE(0, false, 0);
 
     public final int matchCount;
     public final boolean needsBonus;

@@ -10,7 +10,7 @@ public class WinningNumbers {
 
     private WinningNumbers(Set<Integer> mainNumbers, Integer bonus) {
         if (mainNumbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 6개여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복 없이 6개여야 합니다.");
         }
         for (Integer n : mainNumbers) {
             if (n == null || n < 1 || n > 45) {
